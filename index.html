@@ -1,0 +1,1022 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harrison K - Business Consultant</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22  viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔹</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css ">
+    <style>
+        :root {
+            --primary: #182155;
+            --primary-light: #2a3a8a;
+            --primary-dark: #0f1435;
+            --accent: #3a4ccc;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --bg-light: #f8f9ff;
+            --bg-dark: #0a0c1f;
+            --card-light: rgba(255, 255, 255, 0.8);
+            --card-dark: rgba(24, 33, 85, 0.6);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --glass: rgba(255, 255, 255, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        .light-mode {
+            --bg-primary: var(--bg-light);
+            --text-primary: var(--text-dark);
+            --card-bg: var(--card-light);
+            --nav-bg: rgba(248, 249, 255, 0.9);
+        }
+
+        .dark-mode {
+            --bg-primary: var(--bg-dark);
+            --text-primary: var(--text-light);
+            --card-bg: var(--card-dark);
+            --nav-bg: rgba(10, 12, 31, 0.9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        .header-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .navbar {
+            display: flex;
+        }
+
+        .navbar li {
+            margin: 0 15px;
+        }
+
+        .navbar a {
+            font-weight: 500;
+            position: relative;
+        }
+
+        .navbar a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .navbar a:hover::after,
+        .navbar a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .whatsapp-icon {
+            font-size: 26px;
+            color: var(--text-primary);
+            transition: var(--transition);
+            }
+            .whatsapp-icon:hover {
+            color: #25d366;
+            transform: scale(1.1);
+            }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        /* Home Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-light), var(--accent));
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .profile-photo {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-photo img {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            border: 5px solid var(--card-bg);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            transition: var(--transition);
+        }
+
+        .profile-photo img:hover {
+            transform: scale(1.03);
+        }
+
+        .profile-text {
+            flex: 1;
+        }
+
+        .profile-text h5 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .profile-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .profile-text p {
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px rgba(24, 33, 85, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Sections Common Styles */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .section-title p {
+            color: var(--text-primary);
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            margin-bottom: 40px;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 20px;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Why Work With Me Section */
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .benefit-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .benefit-card h3 i {
+            color: var(--accent);
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 20px;
+        }
+
+        .contact-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(24, 33, 85, 0.2);
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(24, 33, 85, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(24, 33, 85, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 20px;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .profile-text h1 {
+                font-size: 36px;
+            }
+
+            .btn-group {
+                justify-content: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--nav-bg);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            .navbar.active {
+                left: 0;
+            }
+
+            .navbar li {
+                margin: 15px 0;
+            }
+
+            .menu-icon {
+                display: block;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .profile-photo img {
+                width: 280px;
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .profile-text h1 {
+                font-size: 32px;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .profile-photo img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .about-content,
+            .contact-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body class="light-mode">
+    <!-------------------------- Header Area -------------------------->
+    <header class="header-area">
+        <div class="container">
+            <div class="header">
+                <a href="#" class="logo">
+                    <h2>Harrison<span>K</span></h2>
+                </a>
+
+                <ul class="navbar">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                   <!-- <button class="theme-toggle" id="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button> -->
+                      <!-- WhatsApp quick-link -->
+                    <a href="https://wa.me/254706713030?text=Hello%20Harrison%2C%0AI%20would%20like%20to%20discuss%20potential%20collaboration ."
+                        target="_blank"
+                        class="whatsapp-icon"
+                        aria-label="Chat on WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <div class="menu-icon">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-------------------------- Home Page -------------------------->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="profile-photo">
+                    
+                   <img src="image.jpg" alt="Harrison K">
+                </div>
+                <div class="profile-text">
+                    <h5>Business Consultant & Mentor</h5>
+                    <h1>Harrison K</h1>
+                    <p>I help ambitious entrepreneurs and SMEs in Kenya turn ideas into profitable businesses through clear strategies, branding, and digital growth.</p>
+                    
+                    <div class="btn-group">
+                        <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                        <a href="#services" class="btn btn-outline">My Services</a>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://www.tiktok.com/@harrison_k_?_t=ZM-8zfq0W7Qohq&_r=1 " target="_blank"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.instagram.com/harrison_k_markets?igsh=MTl5c3dta3l4MGkxdw== " target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/harrison-k-624550350?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app " target="_blank"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://whatsapp.com/channel/0029VbAJjog89ink0h6m650P " target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-------------------------- About Section -------------------------->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Me</h2>
+                <p>Get to know more about what I do and how I can help your business grow</p>
+            </div>
+
+            <div class="about-content">
+                <p>Hi, I'm Harrison K - a Business Consultant, Mentor, and Content Creator based in Nairobi, Kenya. I combine real Kenyan market knowledge with global insights to help entrepreneurs and SMEs start lean, avoid mistakes, and scale confidently.</p>
+                
+                <p>From juice parlours to tech startups, I've guided businesses at different stages to clarity and profit. My approach is practical, realistic, and focused on delivering measurable results.</p>
+                
+                <p>I believe that every business has the potential to thrive with the right strategies, branding, and digital presence. My mission is to help you unlock that potential and build a sustainable, profitable business.</p>
+            </div>
+
+            <div class="services" id="services">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Business Clarity Sessions</h3>
+                    <p>Map your ideas into actionable plans with clear milestones and objectives for your business growth.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Branding & Positioning</h3>
+                    <p>Stand out in a crowded market with compelling branding that resonates with your target audience.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-digital-tachograph"></i>
+                    </div>
+                    <h3>Digital Mentorship</h3>
+                    <p>Get guidance on graphics, content creation, and marketing strategies to boost your online presence.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Growth Strategies</h3>
+                    <p>Implement tested, realistic strategies that deliver results and help you scale your business confidently.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-------------------------- Why Work With Me -------------------------->
+    <section class="section" style="background: var(--primary-light); color: white;">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;">Why Work With Me?</h2>
+                <p style="color: white;">Here's what sets me apart from other business consultants</p>
+            </div>
+
+            <div class="benefits">
+                <div class="benefit-card">
+                    <h3><i class="fas fa-globe-africa"></i> Local Market Expertise</h3>
+                    <p style="color: var(--primary);">I understand the unique challenges and opportunities of the Kenyan market, having worked with diverse businesses across the country.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3><i class="fas fa-hand-holding-heart"></i> Practical Approach</h3>
+                    <p style="color: var(--primary);">I focus on actionable strategies that deliver real results, not just theoretical concepts that look good on paper.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3><i class="fas fa-users"></i> Proven Track Record</h3>
+                    <p style="color: var(--primary);">I've helped numerous businesses at different stages achieve clarity, growth, and profitability.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <h3><i class="fas fa-balance-scale"></i> Holistic Solutions</h3>
+                    <p style="color: var(--primary);">I address all aspects of your business - from strategy and branding to digital presence and operational efficiency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-------------------------- Contact Section -------------------------->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Me</h2>
+                <p>Get in touch to discuss how we can work together to grow your business</p>
+            </div>
+
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Location</h3>
+                    <p>Nairobi, Kenya</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Phone</h3>
+                    <p>+254 706 713 030</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p>kakaiharrison0@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" class="form-control" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fab fa-whatsapp"></i> Send via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-------------------------- Footer -------------------------->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    Harrison<span>K</span>
+                </div>
+                
+                <p>Turning ideas into profitable businesses through clear strategies, branding, and digital growth.</p>
+                
+                <div class="footer-social">
+                    <a href="https://www.tiktok.com/@harrison_k_?_t=ZM-8zfq0W7Qohq&_r=1 " target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.instagram.com/harrison_k_markets?igsh=MTl5c3dta3l4MGkxdw== " target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/harrison-k-624550350?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app " target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://whatsapp.com/channel/0029VbAJjog89ink0h6m650P " target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                
+                <div class="copyright">
+                    &copy; 2023 Harrison K. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+<script>
+/* =========================
+   DOM READY
+   ========================= */
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* -------------------------
+     1.  THEME TOGGLE
+  ------------------------- */
+  const themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) {                       // only if icon is uncommented
+    const themeIcon = themeToggle.querySelector('i');
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      document.body.classList.toggle('dark-mode');
+
+      themeIcon.classList.toggle('fa-moon');
+      themeIcon.classList.toggle('fa-sun');
+    });
+  }
+
+
+  /* -------------------------
+     2.  MOBILE-MENU TOGGLE
+  ------------------------- */
+  const navbar = document.querySelector('.navbar');
+
+  // open / close hamburger (delegated – works wherever .menu-icon is moved)
+  document.querySelector('.header-area').addEventListener('click', e => {
+    if (e.target.closest('.menu-icon')) navbar.classList.toggle('active');
+  });
+
+  // auto-close after choosing a link
+  document.querySelectorAll('.navbar a').forEach(link =>
+    link.addEventListener('click', () => navbar.classList.remove('active'))
+  );
+
+
+  /* -------------------------
+     3.  CONTACT-FORM → WHATSAPP
+  ------------------------- */
+  const contactForm = document.getElementById('contactForm');
+  contactForm.addEventListener('submit', e => {
+    e.preventDefault();
+
+    const name    = document.getElementById('name').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    const text =
+      `Hello Harrison,
+
+My name is ${name}.
+Email: ${email}
+Subject: ${subject}
+Message: ${message}
+
+I would like to discuss potential collaboration.`.replace(/\n/g, '%0A');
+
+    window.open(`https://wa.me/254706713030?text= ${text}`, '_blank');
+  });
+
+
+  /* -------------------------
+     4.  SHRINK HEADER ON SCROLL
+  ------------------------- */
+  const header = document.querySelector('.header-area');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.style.padding    = '10px 0';
+      header.style.boxShadow  = '0 5px 20px rgba(0,0,0,.1)';
+    } else {
+      header.style.padding    = '15px 0';
+      header.style.boxShadow  = '0 8px 32px rgba(0,0,0,.1)';
+    }
+  });
+
+
+  /* -------------------------
+     5.  ACTIVE NAV-LINK ON SCROLL
+  ------------------------- */
+  const sections    = document.querySelectorAll('section[id]');
+  const navLinksArr = document.querySelectorAll('.navbar a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      const offset = sec.offsetTop - 100;
+      if (scrollY >= offset) current = sec.getAttribute('id');
+    });
+
+    navLinksArr.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+    });
+  });
+
+});
+</script>
+
+</body>
+</html></html>
